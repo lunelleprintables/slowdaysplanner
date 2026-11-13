@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спокойный планер Lunelle | Недатированный печатный планер для мягких недель</title>
+<meta name="description" content="Недатированный печатный планер, в котором есть место для отдыха. Месяцы, недели, дни, бережные рутины, трекер привычек без подсчета стриков, меню заботы о себе и карта энергии. Форматы A4 и US Letter.">
+<meta property="og:title" content="Спокойный планер от Lunelle">
+<meta property="og:description" content="Печатный недатированный планер для бережного ритма жизни. Без чувства вины, без выгорания.">
+<meta property="og:type" content="website">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Noto+Serif+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink: #4a3752;
+  --ink-soft: #6d5a77;
+  --ink-sub: #9a6f8f;
+  --paper: #fbf3ee;
+  --lilac: #f2e8f2;
+  --blush: #f7dad5;
+  --mint: #d9e8df;
+  --mint-dark: #2b7d75;
+  --butter: #f4e6b4;
+  --gold: #e0a93e;
+  --gold-soft: #f4d38c;
+  --rose: #f0d5d7;
+  --rose-text: #b76e9b;
+  --violet: #dad3ed;
+  --violet-text: #6d5a9e;
+  --line: rgba(74, 55, 82, 0.12);
+  --dotted: #e9d9ba;
+  /* Шрифт с засечками строго для H1, H2 и цитат blockquote */
+  --serif: "Noto Serif Display", Georgia, serif;
+  /* Удобочитаемый шрифт без засечек для всех остальных элементов */
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint-dark);outline-offset:3px;border-radius:4px}
+
+.wrap{width:min(1140px, 100% - 2.5rem);margin-inline:auto}
+
+/* Headings Typography */
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--ink);
+}
+h1 { font-size: clamp(2.3rem, 5vw, 4.1rem); letter-spacing: -.015em; }
+h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); letter-spacing: -.005em; }
+
+/* H3 и H4 используют крупный, четкий шрифт параграфов */
+h3 {
+  font-family: var(--sans);
+  font-weight: 750;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+h4 {
+  font-family: var(--sans);
+  font-weight: 750;
+  font-size: 1.18rem;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--ink);
+}
+
+p{margin:0}
+.lede{font-size:1.22rem;color:var(--ink-soft);max-width:35rem;line-height:1.6}
+
+/* Buttons & Badges */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font-family:var(--sans);font-weight:700;font-size:1.0625rem;
+  text-decoration:none;
+  background:var(--mint-dark);color:#fff;
+  padding:.95rem 1.85rem;
+  border-radius:999px;
+  border:0;cursor:pointer;
+  box-shadow:0 6px 20px rgba(43,125,117,.28);
+  transition:all .22s cubic-bezier(.2,.8,.2,1);
+}
+.btn:hover{background:#236a63;transform:translateY(-2px);box-shadow:0 10px 24px rgba(43,125,117,.32)}
+.btn.small{padding:.52rem 1.25rem;font-size:.95rem;box-shadow:none}
+.btn.on-dark{background:var(--gold-soft);color:var(--ink);box-shadow:0 6px 20px rgba(224,169,62,.25)}
+.btn.on-dark:hover{background:#f8de9e;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line);padding:.55rem 1.15rem;font-size:.95rem}
+.btn.ghost:hover{background:rgba(74,55,82,.06);transform:none}
+
+.pill-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:#fff;border:1px solid rgba(74,55,82,.14);
+  color:var(--ink-soft);font-family:var(--sans);font-weight:600;
+  font-size:.88rem;padding:.35rem .95rem;border-radius:999px;
+  box-shadow:0 2px 8px rgba(74,55,82,.04);
+}
+.pill-badge.launch{
+  background:#fdf2dc;border-color:var(--gold);color:#8e6015;font-weight:700;
+}
+
+/* Header */
+header.top{
+  position:sticky;top:0;z-index:90;
+  background:rgba(251,243,238,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(74,55,82,.08);padding:.85rem 0;
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+
+.brand{
+  display:flex;align-items:center;gap:.85rem;text-decoration:none;flex-shrink:0;
+}
+.brand-avatar{
+  width:46px;height:46px;border-radius:14px;
+  object-fit:cover;object-position:center top;
+  box-shadow:0 3px 10px rgba(74,55,82,.14);border:2px solid #fff;
+  flex-shrink:0;
+}
+.brand-text{
+  display:flex;flex-direction:column;white-space:nowrap;
+}
+.brand-name{
+  font-family:var(--sans);font-weight:800;font-size:1.55rem;
+  color:var(--ink);line-height:1.05;letter-spacing:-.025em;white-space:nowrap;
+}
+.brand-sub{
+  font-size:.82rem;color:var(--ink-sub);font-family:var(--sans);
+  font-weight:600;letter-spacing:.01em;white-space:nowrap;margin-top:2px;
+}
+
+.nav-group{display:flex;align-items:center;gap:1.75rem}
+.nav-links{display:flex;align-items:center;gap:1.35rem;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-size:.96rem;color:var(--ink-soft);font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* Hero Section */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg, #fbf3ee 0%, #f4e8f1 55%, #fcefe7 100%);
+  padding:3rem 0 5.5rem;
+}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:380px;height:260px;background:var(--mint);left:-120px;top:-80px;transform:rotate(25deg);opacity:.75}
+.hero::after{width:450px;height:300px;background:var(--butter);right:-140px;top:-90px;transform:rotate(-25deg);opacity:.75}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:3.5rem;align-items:center}
+.gold-bar{width:56px;height:4.5px;border-radius:3px;background:var(--gold);margin:1.3rem 0 1.4rem}
+.hero .actions{margin-top:2.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
+.hero .fine{font-size:.95rem;color:var(--ink-soft);display:flex;align-items:center;gap:.45rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+
+/* Hero Showcase Visual */
+.hero-visual{position:relative;width:100%;max-width:540px;margin-inline:auto}
+.hero-card-frame{
+  position:relative;background:#fff;border-radius:24px;
+  padding:12px;box-shadow:0 22px 50px rgba(74,55,82,.18);
+  border:1px solid rgba(74,55,82,.08);
+  transform:rotate(-1.5deg);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.hero-card-frame:hover{transform:rotate(0deg) scale(1.01)}
+.hero-card-frame .main-mockup{width:100%;height:auto;border-radius:16px;display:block}
+.mascot-sticker{
+  position:absolute;right:-24px;bottom:-24px;width:130px !important;max-width:130px !important;height:auto;
+  filter:drop-shadow(0 12px 24px rgba(74,55,82,.24));
+  z-index:4;pointer-events:none;
+  animation:floatMascot 4s ease-in-out infinite alternate;
+}
+@keyframes floatMascot{
+  0%{transform:translateY(0) rotate(2deg)}
+  100%{transform:translateY(-8px) rotate(-3deg)}
+}
+.floating-badge{
+  position:absolute;left:-24px;bottom:35px;z-index:5;
+  background:#fff;border-radius:18px;padding:.85rem 1.15rem;
+  box-shadow:0 12px 28px rgba(74,55,82,.12);
+  border:1px solid rgba(74,55,82,.08);max-width:210px;
+}
+.floating-badge .fb-title{font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--ink)}
+.floating-badge .fb-sub{font-size:.82rem;color:var(--ink-sub);margin-top:2px;font-weight:500}
+
+/* Section Common */
+section{padding:5.5rem 0;position:relative}
+.sec-head{max-width:44rem;margin-bottom:2.75rem}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head p{margin-top:.9rem;color:var(--ink-soft);font-size:1.15rem;line-height:1.6}
+.sec-tag{
+  font-family:var(--sans);font-size:.88rem;font-weight:750;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--gold);
+  margin-bottom:.5rem;display:inline-block;
+}
+
+/* Philosophy / 3 Soft Rules */
+.rules-sec{background:linear-gradient(180deg, #fcefe7 0%, #fbf3ee 100%)}
+.quote-box{
+  background:#fff;border-radius:24px;padding:2.5rem 3rem;
+  margin-bottom:3.5rem;box-shadow:0 14px 35px rgba(74,55,82,.06);
+  border:1px solid var(--line);position:relative;
+}
+.quote-box blockquote{
+  margin:0;font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(1.45rem, 2.7vw, 1.95rem);line-height:1.4;color:var(--ink);
+}
+.quote-box .author{
+  margin-top:1.1rem;display:flex;align-items:center;gap:.75rem;
+  font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--ink-sub);
+}
+.quote-box .author img{width:34px;height:34px;border-radius:10px;object-fit:cover}
+
+.rules-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:2rem}
+.rule-card{
+  background:#fff;border-radius:22px;padding:2.2rem 1.85rem;
+  border:1px solid var(--line);box-shadow:0 12px 28px rgba(74,55,82,.05);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.rule-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(74,55,82,.1)}
+.rule-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--accent-color, var(--gold))}
+.rule-card.c-mint{--accent-color:var(--mint-dark);--tag-bg:var(--mint);--tag-color:var(--mint-dark)}
+.rule-card.c-rose{--accent-color:var(--rose-text);--tag-bg:var(--rose);--tag-color:var(--rose-text)}
+.rule-card.c-violet{--accent-color:var(--violet-text);--tag-bg:var(--violet);--tag-color:var(--violet-text)}
+.rule-pill{
+  align-self:flex-start;background:var(--tag-bg);color:var(--tag-color);
+  font-family:var(--sans);font-weight:700;font-size:.85rem;padding:.32rem .85rem;
+  border-radius:999px;margin-bottom:1.25rem;
+}
+.rule-card h3{margin-bottom:.75rem;font-size:1.35rem}
+.rule-card p{color:var(--ink-soft);font-size:1.02rem;line-height:1.6}
+
+/* Interactive Peek Inside Section */
+.peek-sec{background:linear-gradient(180deg, #fbf3ee 0%, #f4e8f1 50%, #fbf3ee 100%)}
+.preview-interactive-container{
+  background:#fff;border-radius:28px;padding:2.5rem;
+  box-shadow:0 22px 55px rgba(74,55,82,.1);
+  border:1px solid var(--line);
+}
+.preview-tabs{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem;border-bottom:1px solid var(--line);
+  padding-bottom:1.25rem;
+}
+.tab-btn{
+  background:none;border:1px solid rgba(74,55,82,.14);
+  padding:.65rem 1.25rem;border-radius:999px;font-family:var(--sans);
+  font-weight:600;font-size:.96rem;color:var(--ink-soft);cursor:pointer;
+  transition:all .2s ease;
+}
+.tab-btn:hover{background:rgba(74,55,82,.04);color:var(--ink)}
+.tab-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 4px 14px rgba(74,55,82,.2)}
+
+.tab-pane{display:none}
+.tab-pane.active{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:center}
+.pane-desc h3{font-size:1.85rem;margin-bottom:.6rem;font-weight:800}
+.pane-desc .tag{
+  display:inline-block;font-family:var(--sans);font-size:.88rem;font-weight:700;
+  color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem;
+}
+.pane-desc p{color:var(--ink-soft);font-size:1.06rem;line-height:1.65;margin-bottom:1.5rem}
+.pane-highlights{list-style:none;padding:0;margin:0 0 1.75rem}
+.pane-highlights li{
+  position:relative;padding-left:1.5rem;margin-bottom:.65rem;color:var(--ink);font-size:1rem;
+}
+.pane-highlights li::before{
+  content:"✓";position:absolute;left:0;color:var(--mint-dark);font-weight:700;
+}
+
+/* Page Mockup Box (Realistic Planner Sheet) */
+.sheet-mockup{
+  background:linear-gradient(180deg, #FEF7EB 0%, #FAF4EB 50%, #F4EAF0 100%);
+  border-radius:18px;padding:24px 22px;border:1px solid rgba(74,55,82,.1);
+  box-shadow:0 12px 30px rgba(74,55,82,.08);position:relative;
+  min-height:430px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.sheet-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.sheet-title-group h4{font-family:var(--sans);font-size:1.35rem;font-weight:750;color:var(--ink);margin:0;letter-spacing:-.01em}
+.sheet-title-group .sheet-sub{font-family:var(--sans);font-style:italic;font-size:.9rem;color:var(--ink-sub);margin-top:2px}
+.sheet-gold-line{width:38px;height:3px;background:var(--gold);border-radius:2px;margin-top:6px}
+.sheet-card{
+  background:#fff;border-radius:14px;padding:14px 16px;
+  border:1px solid rgba(74,55,82,.06);box-shadow:0 3px 12px rgba(74,55,82,.03);
+  margin-bottom:12px;
+}
+.sheet-card-title{
+  font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;
+}
+.sheet-card-title .mini-tag{
+  font-family:var(--sans);font-size:.75rem;font-weight:700;
+  padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--mint-dark);
+}
+.interactive-check-row{
+  display:flex;align-items:center;gap:10px;padding:5px 0;
+  border-bottom:1px dotted var(--dotted);font-size:.92rem;color:var(--ink-soft);
+}
+.interactive-check-row:last-child{border-bottom:0}
+.mini-checkbox{
+  width:16px;height:16px;border-radius:4px;border:1.5px solid #d8c39e;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;color:transparent;transition:all .15s;background:#fff;
+}
+.mini-checkbox.checked{background:var(--mint-dark);border-color:var(--mint-dark);color:#fff}
+.habit-dots-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.habit-dot{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid var(--dotted);
+  background:#fff;cursor:pointer;transition:all .15s;
+}
+.habit-dot.filled{background:var(--gold);border-color:var(--gold)}
+.habit-dot.filled-mint{background:var(--mint-dark);border-color:var(--mint-dark)}
+.habit-dot.filled-rose{background:var(--rose-text);border-color:var(--rose-text)}
+.sheet-footer{
+  display:flex;justify-content:space-between;font-size:.78rem;
+  color:var(--ink-sub);font-family:var(--sans);font-style:italic;margin-top:12px;
+}
+
+/* 27 Pages Section (Clean Sans-Serif Chapter Headings) */
+.inside-sec{background:#fff}
+.chapters-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chapter-row{
+  display:grid;grid-template-columns:16.5rem 1fr;gap:1.5rem 3.5rem;
+  padding:2.2rem 0 2.2rem 1.75rem;border-bottom:1px solid var(--line);
+  position:relative;align-items:start;
+}
+.chapter-row::before{
+  content:"";position:absolute;left:0;top:2.2rem;bottom:2.2rem;width:6px;
+  border-radius:6px;background:var(--cat-color, var(--gold));
+}
+.chapter-row.k-gold{--cat-color:var(--gold)}
+.chapter-row.k-mint{--cat-color:var(--mint-dark)}
+.chapter-row.k-violet{--cat-color:var(--violet-text)}
+.chapter-row.k-rose{--cat-color:var(--rose-text)}
+
+.chapter-badge{
+  font-family:var(--sans);font-size:.85rem;font-weight:750;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--cat-color);margin-bottom:.3rem;
+  display:inline-block;
+}
+.chapter-row h3{
+  font-family:var(--sans);font-size:1.45rem;font-weight:750;
+  margin-bottom:.35rem;letter-spacing:-.015em;color:var(--ink);
+}
+.chapter-pages-count{font-size:.9rem;color:var(--ink-sub);font-family:var(--sans);font-weight:600}
+.chapter-pages-list{margin-top:.85rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.page-chip{
+  background:var(--paper);border:1px solid rgba(74,55,82,.08);
+  border-radius:8px;padding:.4rem .85rem;font-size:.95rem;color:var(--ink);
+  font-family:var(--sans);font-weight:550;
+}
+
+/* How It Works (4 Steps) */
+.how-sec{background:linear-gradient(180deg, #fbf3ee 0%, #f2e8f2 100%)}
+.how-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:1.85rem}
+.how-card{
+  background:#fff;border-radius:20px;padding:2rem 1.6rem;
+  border:1px solid var(--line);box-shadow:0 8px 24px rgba(74,55,82,.05);
+}
+.how-card .step-num{
+  font-family:var(--sans);font-size:2.4rem;font-weight:800;color:var(--gold);
+  line-height:1;margin-bottom:.75rem;letter-spacing:-.02em;
+}
+.how-card h3{font-size:1.25rem;margin-bottom:.5rem;font-weight:750}
+.how-card p{color:var(--ink-soft);font-size:.98rem;line-height:1.55}
+
+/* Digital Flexibility Box */
+.digital-note-box{
+  margin-top:3.5rem;background:#fff;border-radius:22px;padding:2rem 2.5rem;
+  border:1.5px dashed rgba(74,55,82,.18);display:flex;align-items:center;gap:2rem;
+}
+.digital-note-icon{
+  width:64px;height:64px;flex-shrink:0;border-radius:18px;background:var(--mint);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+}
+.digital-note-text h3{font-size:1.28rem;margin-bottom:.35rem;font-weight:750}
+.digital-note-text p{color:var(--ink-soft);font-size:1.02rem}
+
+/* Offer & Pricing Box */
+.offer-sec{background:linear-gradient(180deg, #f2e8f2 0%, #fbf3ee 100%)}
+.offer-sec .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:start}
+.offer-details h2{margin-bottom:1rem}
+.offer-details .lede{margin-bottom:2rem}
+.offer-features{list-style:none;padding:0;margin:0 0 2rem}
+.offer-features li{
+  display:flex;align-items:baseline;gap:.85rem;padding:.9rem 0;
+  border-bottom:1px solid var(--line);font-size:1.02rem;color:var(--ink);
+}
+.offer-features li:first-child{border-top:1px solid var(--line)}
+.check-icon{color:var(--mint-dark);font-weight:bold;font-size:1.15rem}
+
+/* Buy Card */
+.buy-card{
+  background:#fff;border-radius:28px;padding:2.5rem;
+  border:1px solid rgba(74,55,82,.14);box-shadow:0 22px 60px rgba(74,55,82,.12);
+  position:sticky;top:100px;
+}
+.buy-card-tag{
+  display:inline-block;background:#fef2dc;color:#8f6016;
+  font-family:var(--sans);font-weight:750;font-size:.85rem;
+  padding:.35rem .9rem;border-radius:999px;margin-bottom:1rem;
+}
+.price-row{display:flex;align-items:baseline;gap:.85rem;margin-bottom:.5rem}
+.price-current{font-family:var(--sans);font-size:3.5rem;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.02em}
+.price-regular{font-size:1.35rem;color:var(--ink-sub);text-decoration:line-through;font-weight:600}
+.price-note{font-size:.96rem;color:var(--ink-soft);margin-bottom:1.75rem}
+.buy-card .btn{width:100%;font-size:1.12rem;padding:1.05rem 2rem}
+.guarantee-list{list-style:none;padding:0;margin:1.75rem 0 0;font-size:.92rem;color:var(--ink-soft)}
+.guarantee-list li{display:flex;align-items:center;gap:.6rem;padding:.35rem 0}
+
+/* Combo Banner */
+.combo-banner{
+  margin-top:1.5rem;background:var(--paper);border-radius:18px;padding:1.25rem 1.35rem;
+  border:1px solid rgba(74,55,82,.1);display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.combo-title{font-family:var(--sans);font-size:1.05rem;font-weight:750;color:var(--ink)}
+.combo-desc{font-size:.85rem;color:var(--ink-sub)}
+.combo-btn{
+  background:none;border:1.5px solid var(--ink);border-radius:999px;padding:.4rem .9rem;
+  font-family:var(--sans);font-weight:700;font-size:.88rem;color:var(--ink);text-decoration:none;
+  white-space:nowrap;transition:all .2s;
+}
+.combo-btn:hover{background:var(--ink);color:#fff}
+
+/* FAQ */
+.faq-sec{background:#fff}
+.faq-sec .wrap{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:1.25rem 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{
+  cursor:pointer;list-style:none;font-family:var(--sans);
+  font-weight:750;font-size:1.22rem;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  line-height:1.35;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:500;font-size:1.6rem;color:var(--mint-dark);line-height:1;transition:transform .2s}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:.85rem;color:var(--ink-soft);font-size:1.04rem;line-height:1.65;max-width:44rem}
+
+/* Final CTA */
+.final-sec{
+  background:var(--ink);color:#f7ece8;padding:6rem 0;position:relative;overflow:hidden;
+}
+.final-sec::before{
+  content:"";position:absolute;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle, rgba(224,169,62,.15) 0%, transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.final-sec h2{color:#fff;font-size:clamp(2rem, 3.8vw, 3rem);max-width:24ch;margin-bottom:1.25rem}
+.final-sec p{color:#dcc9de;font-size:1.15rem;max-width:36rem;line-height:1.65}
+.final-sec .btn{margin-top:2.25rem}
+
+/* Footer */
+footer{background:#3b2a42;color:#bca7c1;padding:2.5rem 0 3.5rem;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+footer a{color:#dcc9de;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* Mobile Responsive */
+@media (max-width:920px){
+  section{padding:4.25rem 0}
+  .hero .wrap, .offer-sec .wrap{grid-template-columns:1fr;gap:3rem}
+  .rules-grid, .how-grid{grid-template-columns:1fr;gap:1.5rem}
+  .tab-pane.active{grid-template-columns:1fr;gap:2rem}
+  .chapter-row{grid-template-columns:1fr;padding-left:1.25rem}
+  .nav-links{display:none}
+  .hero-visual{max-width:420px}
+  .mascot-sticker{width:105px;right:-15px;bottom:-20px}
+  .floating-badge{left:0;bottom:20px;top:auto}
+  .digital-note-box{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn, .rule-card, .mascot-sticker{transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP HEADER -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img class="brand-avatar" src="assets/lunelle_avatar.png" alt="Lunelle avatar">
+      <div class="brand-text">
+        <span class="brand-name">Lunelle</span>
+        <span class="brand-sub">Спокойный планер</span>
+      </div>
+    </a>
+
+    <div class="nav-group">
+      <ul class="nav-links">
+        <li><a href="#rules">3 мягких правила</a></li>
+        <li><a href="#inside">Состав планера</a></li>
+        <li><a href="#peek">Заглянуть внутрь</a></li>
+        <li><a href="#how">Как это работает</a></li>
+        <li><a href="#faq">Частые вопросы</a></li>
+      </ul>
+
+      <a class="btn small" data-buy href="#buy">Купить планер</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO SECTION -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-badges">
+        <span class="pill-badge launch">✨ Специальная цена запуска · Первые 2 недели</span>
+        <span class="pill-badge">27 страниц · Форматы A4 и Letter</span>
+      </div>
+      <h1>Недатированный планер, в котором есть место для отдыха.</h1>
+      <div class="gold-bar" aria-hidden="true"></div>
+      <p class="lede">Месяцы, недели, дни, бережные рутины и трекер привычек без подсчета стриков. Создан для людей, уставших от токсичной продуктивности, жестких рамок и чувства вины.</p>
+      
+      <div class="actions">
+        <a class="btn" data-buy href="#buy">
+          <span>Купить печатный планер за</span>&nbsp;<span data-price>890 ₽</span>
+        </a>
+        <a class="btn ghost" href="#peek">Заглянуть внутрь планера ↓</a>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <p class="fine">
+          <span>🌿</span>
+          <span>Мгновенное скачивание PDF · Форматы A4 и US Letter · Печать дома, ничего не отправляется почтой.</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Hero Visual / Mockup -->
+    <div class="hero-visual">
+      <div class="hero-card-frame">
+        <img class="main-mockup" src="assets/planner_preview_main.png" alt="Спокойный планер от Lunelle" onerror="this.src='https://placehold.co/800x800/FAF4EB/4A3752?text=Lunelle+Slow+Days+Planner'">
+        <img class="mascot-sticker" src="assets/sticker_notebook.png" alt="Единорожка Lunelle с уютным блокнотом">
+        <div class="floating-badge">
+          <div class="fb-title">Пишите карандашом ✏️</div>
+          <div class="fb-sub">Потому что планы имеют право меняться.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY / THREE SOFT RULES -->
+<section class="rules-sec" id="rules">
+  <div class="wrap">
+    <div class="quote-box">
+      <blockquote>
+        «Планер не должен быть строгим начальником, перед которым стыдно оправдываться. Когда сил мало, вам нужна не железная дисциплина, а бережное отношение к себе».
+      </blockquote>
+      <div class="author">
+        <img src="assets/lunelle_avatar.png" alt="Lunelle">
+        <span>— Lunelle · Три мягких правила</span>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-tag">Философия Lunelle</span>
+      <h2>Обычные планеры вызывают вину.<br>Slow Days дает вам воздух.</h2>
+      <p>Большинство систем планирования требуют 8 часов непрерывной продуктивности и железных привычек без сбоев. Lunelle построен на трех тихих разрешениях:</p>
+    </div>
+
+    <div class="rules-grid">
+      <!-- Rule 1 -->
+      <div class="rule-card c-mint">
+        <span class="rule-pill">Мягкое правило 01</span>
+        <h3>Оставляйте пустое место</h3>
+        <p>Пустой час — это тоже часть плана, а не потраченное впустую время. Когда заполнена каждая строка, малейшая заминка вызывает ступор. Пустое место дает нервной системе время отдохнуть.</p>
+      </div>
+
+      <!-- Rule 2 -->
+      <div class="rule-card c-rose">
+        <span class="rule-pill">Мягкое правило 02</span>
+        <h3>Отдых тоже на странице</h3>
+        <p>Отдых — это не награда, которую нужно заслужить через выгорание. Горячий чай, растяжка на полу, тихая прогулка и полежать на пледе — полноправные дела, достойные места в вашем расписании.</p>
+      </div>
+
+      <!-- Rule 3 -->
+      <div class="rule-card c-violet">
+        <span class="rule-pill">Мягкое правило 03</span>
+        <h3>Пропущенный день — это день</h3>
+        <p>Здесь нет счетчиков непрерывных стриков и перечеркнутых цепочек. Пропущенные дни остаются чистыми без всякого стыда. Начните в любой вторник или тихую пятницу со свежего листа.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE PEEK INSIDE -->
+<section class="peek-sec" id="peek">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Интерактивный предпросмотр</span>
+      <h2>Загляните внутрь страниц</h2>
+      <p>Переключайтесь между разворотами планера. Вы можете кликать по чекбоксам и кружкам трекера привычек прямо сейчас!</p>
+    </div>
+
+    <div class="preview-interactive-container">
+      <!-- Tab Controls -->
+      <div class="preview-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="tab-menu">Меню заботы</button>
+        <button class="tab-btn" type="button" data-tab="tab-week">Мягкая неделя</button>
+        <button class="tab-btn" type="button" data-tab="tab-habits">Сад привычек</button>
+        <button class="tab-btn" type="button" data-tab="tab-today">План на день</button>
+        <button class="tab-btn" type="button" data-tab="tab-reset">Воскресная перезагрузка</button>
+        <button class="tab-btn" type="button" data-tab="tab-energy">Карта энергии</button>
+      </div>
+
+      <!-- Pane 1: Self-Care Menu -->
+      <div class="tab-pane active" id="tab-menu">
+        <div class="pane-desc">
+          <span class="tag">Когда не знаешь, чего хочется</span>
+          <h3>Меню заботы о себе</h3>
+          <p>При эмоциональной усталости вопрос «что мне сейчас поможет?» ставит в тупик. Эта страница предлагает варианты как меню в кофейне — выбирайте без лишних размышлений.</p>
+          <ul class="pane-highlights">
+            <li><b>Закуски (2–5 мин):</b> Стакан теплой воды, расправить плечи, посмотреть в окно.</li>
+            <li><b>Основные блюда (15–30 мин):</b> Душ в полумраке, горячий суп, прогулка без наушников.</li>
+            <li><b>Десерты (Радости):</b> Зажечь любимую свечу, почитать книгу в кровати.</li>
+            <li><b>Сезонные блюда:</b> Дневной сон под тяжелым одеялом, запеченные яблоки.</li>
+          </ul>
+        </div>
+        
+        <!-- Live Mini Mockup -->
+        <div class="sheet-mockup">
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h4>Меню заботы</h4>
+              <span class="sheet-sub">выбирайте тепло, когда думать сложно</span>
+              <div class="sheet-gold-line"></div>
+            </div>
+            <span class="pill-badge" style="font-size:.78rem">Помощники</span>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title">
+              <span>Закуски · <i>2–5 минут</i></span>
+              <span class="mini-tag">Мало сил</span>
+            </div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox checked" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Выпить большую кружку теплой воды</span>
+            </div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox checked" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Надеть самые мягкие носки и худи</span>
+            </div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Три медленных и глубоких вдоха животом</span>
+            </div>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title">
+              <span>Основные блюда · <i>15–30 минут</i></span>
+              <span class="mini-tag" style="background:var(--rose);color:var(--rose-text)">Восстановление</span>
+            </div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Полежать на полу, закинув ноги на диван</span>
+            </div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Прогулка вокруг дома без телефона и наушников</span>
+            </div>
+          </div>
+
+          <div class="sheet-footer">
+            <span>Lunelle · маленькая забота шаг за шагом</span>
+            <span>Страница 14</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2: Soft Week -->
+      <div class="tab-pane" id="tab-week">
+        <div class="pane-desc">
+          <span class="tag">Планирование недели без паники</span>
+          <h3>Разворот «Мягкая неделя»</h3>
+          <p>Вместо бесконечного списка дел, разворот дает каждому дню всего один главный фокус и специальное место для дел, от которых можно отказаться.</p>
+          <ul class="pane-highlights">
+            <li><b>Один маленький фокус в день:</b> Если сделано только это — день уже удался.</li>
+            <li><b>Блок «Не на этой неделе»:</b> Безопасная парковка для хороших идей, которые могут подождать.</li>
+            <li><b>Окна для отдыха:</b> Визуальное разрешение оставить вторую половину дня свободной.</li>
+          </ul>
+        </div>
+
+        <div class="sheet-mockup">
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h4>Мягкая неделя</h4>
+              <span class="sheet-sub">один бережный фокус на каждый день</span>
+              <div class="sheet-gold-line"></div>
+            </div>
+            <span class="pill-badge" style="font-size:.78rem">Разворот</span>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Понедельник</span><span class="mini-tag">мягкий старт</span></div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox checked" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Отправить 1 важное письмо и закрыть почту</span>
+            </div>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Среда · Передышка</span><span class="mini-tag" style="background:var(--butter);color:#8a6012">пауза</span></div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Чай с травами и 30 минут без экранов</span>
+            </div>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Не на этой неделе (Пусть подождет)</span></div>
+            <div style="font-size:.88rem;color:var(--ink-soft);font-style:italic">Генеральная уборка шкафа · Разбор архива фото</div>
+          </div>
+
+          <div class="sheet-footer">
+            <span>Lunelle · оставляйте воздух на странице</span>
+            <span>Страница 06</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 3: Tiny Habit Garden -->
+      <div class="tab-pane" id="tab-habits">
+        <div class="pane-desc">
+          <span class="tag">Без подсчета стриков и вины</span>
+          <h3>Сад крошечных привычек</h3>
+          <p>Обычные трекеры заставляют чувствовать себя виноватым при первом же пропуске. В саду Lunelle привычки как цветы: раскрашивайте кружок, когда сделали дело, а пропущенные дни просто остаются чистыми.</p>
+          <ul class="pane-highlights">
+            <li><b>Никаких счетчиков серий:</b> 12 дней из 30 — это 12 побед, а не 18 поражений.</li>
+            <li><b>Подходит для нейроотличных:</b> Идеально при синдроме дефицита внимания и цикличной энергии.</li>
+            <li><b>Тактильное удовольствие:</b> Приятно раскрашивать цветными карандашами или текстовыделителями.</li>
+          </ul>
+        </div>
+
+        <div class="sheet-mockup">
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h4>Сад привычек</h4>
+              <span class="sheet-sub">раскрашивайте когда сделали · пропуски без вины</span>
+              <div class="sheet-gold-line"></div>
+            </div>
+            <span class="pill-badge" style="font-size:.78rem">Без стриков</span>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Полить цветы и утреннее солнце</span><span class="mini-tag">привычка 1</span></div>
+            <div class="habit-dots-row">
+              <span class="habit-dot filled" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot filled" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot filled" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot filled" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot filled" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot filled" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot" onclick="this.classList.toggle('filled')"></span>
+              <span class="habit-dot filled" onclick="this.classList.toggle('filled')"></span>
+            </div>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Растяжка и полежать на коврике</span><span class="mini-tag" style="background:var(--rose);color:var(--rose-text)">привычка 2</span></div>
+            <div class="habit-dots-row">
+              <span class="habit-dot filled-rose" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot filled-rose" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot filled-rose" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot filled-rose" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot filled-rose" onclick="this.classList.toggle('filled-rose')"></span>
+              <span class="habit-dot filled-rose" onclick="this.classList.toggle('filled-rose')"></span>
+            </div>
+          </div>
+
+          <div class="sheet-footer">
+            <span>Lunelle · каждая точка — это семечко</span>
+            <span>Страница 16</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 4: Must / Should / Maybe -->
+      <div class="tab-pane" id="tab-today">
+        <div class="pane-desc">
+          <span class="tag">Фокус на день без перегрузки</span>
+          <h3>План на день: Надо / Стоит / Можно</h3>
+          <p>Слишком длинный список дел парализует волю. Правило «Надо, стоит, можно» делит день на три мягких уровня и дает полное право остановиться сразу после главного.</p>
+          <ul class="pane-highlights">
+            <li><b>1 Надо:</b> Главное дело дня, уменьшенное до самого первого шага.</li>
+            <li><b>2 Стоит:</b> Полезные задачи, если останутся силы.</li>
+            <li><b>3 Можно:</b> Приятный бонус. Если не сделано — ноль чувства вины.</li>
+          </ul>
+        </div>
+
+        <div class="sheet-mockup">
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h4>План на сегодня</h4>
+              <span class="sheet-sub">надо · стоит · можно</span>
+              <div class="sheet-gold-line"></div>
+            </div>
+            <span class="pill-badge" style="font-size:.78rem">День</span>
+          </div>
+
+          <div class="sheet-card" style="border-left:3px solid var(--gold)">
+            <div class="sheet-card-title"><span>Надо (Только одно главное)</span><span class="mini-tag" style="background:#fef2dc;color:#8f6016">главное</span></div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox checked" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Написать черновик важного ответа</span>
+            </div>
+          </div>
+
+          <div class="sheet-card" style="border-left:3px solid var(--mint-dark)">
+            <div class="sheet-card-title"><span>Стоит (Если есть ресурс)</span></div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox" onclick="this.classList.toggle('checked')">✓</span>
+              <span>15 минут легкого наведения порядка</span>
+            </div>
+          </div>
+
+          <div class="sheet-card" style="border-left:3px solid var(--violet-text)">
+            <div class="sheet-card-title"><span>Можно (По настроению)</span></div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Набросать акварельный рисунок кружки</span>
+            </div>
+          </div>
+
+          <div class="sheet-footer">
+            <span>Lunelle · завершить только «Надо» — это победа</span>
+            <span>Страница 10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 5: Sunday Reset -->
+      <div class="tab-pane" id="tab-reset">
+        <div class="pane-desc">
+          <span class="tag">Завершение недели с добротой</span>
+          <h3>Воскресная перезагрузка</h3>
+          <p>Снимает тревожность перед понедельником. Мягкий вечерний ритуал помогает закрыть открытые вкладки в голове и подготовить уютный старт новой недели.</p>
+          <ul class="pane-highlights">
+            <li><b>Что порадовало:</b> Заметить маленькие теплые моменты прошедших дней.</li>
+            <li><b>Отпустить без вины:</b> Выписать дела, которые не успелись, и снять с себя груз.</li>
+            <li><b>Мягкая посадка в понедельник:</b> Одно простое действие с вечера (чистая кружка, свободный стол).</li>
+          </ul>
+        </div>
+
+        <div class="sheet-mockup">
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h4>Перезагрузка недели</h4>
+              <span class="sheet-sub">мягкое завершение воскресенья</span>
+              <div class="sheet-gold-line"></div>
+            </div>
+            <span class="pill-badge" style="font-size:.78rem">Ритуал</span>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Три тихих радости этой недели</span></div>
+            <div class="interactive-check-row"><span>1. Шум дождя за окном во вторник</span></div>
+            <div class="interactive-check-row"><span>2. Чтение книги и тост с корицей</span></div>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Что я отпускаю без чувства вины</span><span class="mini-tag" style="background:var(--rose);color:var(--rose-text)">отпущено</span></div>
+            <div style="font-size:.88rem;color:var(--ink-soft);font-style:italic">Спешку успеть всё до конца этой недели.</div>
+          </div>
+
+          <div class="sheet-footer">
+            <span>Lunelle · завтра позаботится о себе само</span>
+            <span>Страница 09</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 6: Energy Map -->
+      <div class="tab-pane" id="tab-energy">
+        <div class="pane-desc">
+          <span class="tag">По уровню сил, а не по часам</span>
+          <h3>Карта энергии</h3>
+          <p>Уровень сил в 9 утра и в 4 дня совершенно разный. Карта помогает подбирать задачи под текущий заряд батарейки, чтобы не доводить себя до выгорания.</p>
+          <ul class="pane-highlights">
+            <li><b>Высокий заряд:</b> Творчество, важные решения, сложные звонки.</li>
+            <li><b>Низкий заряд:</b> Навести порядок на столе, разобрать папки, полить цветы.</li>
+            <li><b>Батарейка на нуле:</b> Послушать аудиокнигу с закрытыми глазами, выпить воды.</li>
+          </ul>
+        </div>
+
+        <div class="sheet-mockup">
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h4>Карта энергии</h4>
+              <span class="sheet-sub">подбирайте дела под заряд батарейки</span>
+              <div class="sheet-gold-line"></div>
+            </div>
+            <span class="pill-badge" style="font-size:.78rem">Бережность</span>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Дела, когда мало сил</span><span class="mini-tag">1–2 батарейки</span></div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox checked" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Полить цветок на подоконнике</span>
+            </div>
+            <div class="interactive-check-row">
+              <span class="mini-checkbox" onclick="this.classList.toggle('checked')">✓</span>
+              <span>Отписаться от 3 шумных рассылок</span>
+            </div>
+          </div>
+
+          <div class="sheet-card">
+            <div class="sheet-card-title"><span>Когда батарейка на нуле</span><span class="mini-tag" style="background:var(--lilac);color:var(--violet-text)">отдых</span></div>
+            <div style="font-size:.88rem;color:var(--ink-soft);font-style:italic">Закрыть ноутбук. Стакан воды со льдом. Приглушить свет.</div>
+          </div>
+
+          <div class="sheet-footer">
+            <span>Lunelle · вы не машина</span>
+            <span>Страница 12</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE (27 PAGES COMPLETE BREAKDOWN) -->
+<section class="inside-sec" id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Полный состав</span>
+      <h2>Что входит в 27 печатных страниц</h2>
+      <p>Страницы сгруппированы в 6 уютных разделов. Вы можете распечатать весь комплект или только один нужный лист.</p>
+    </div>
+
+    <ol class="chapters-list">
+      <!-- 1. The Big Picture -->
+      <li class="chapter-row k-gold">
+        <div>
+          <span class="chapter-badge">Страницы 01–03</span>
+          <h3>Общий взгляд</h3>
+          <span class="chapter-pages-count">3 страницы</span>
+        </div>
+        <div>
+          <p>Спокойный взгляд на год и сезоны без давящих резолюций. Большие мечты, разбитые на крошечные первые шаги.</p>
+          <div class="chapter-pages-list">
+            <span class="page-chip">Обзор года (Недатированный)</span>
+            <span class="page-chip">Бережные цели (Крошечный первый шаг)</span>
+            <span class="page-chip">Сезонная перезагрузка</span>
+          </div>
+        </div>
+      </li>
+
+      <!-- 2. Months -->
+      <li class="chapter-row k-mint">
+        <div>
+          <span class="chapter-badge">Страницы 04–05</span>
+          <h3>Месяцы</h3>
+          <span class="chapter-pages-count">2 страницы</span>
+        </div>
+        <div>
+          <p>Просторная недатированная сетка на месяц: можно начать в ноябре, мае или в середине месяца. Отдельный блок «Не в этом месяце».</p>
+          <div class="chapter-pages-list">
+            <span class="page-chip">Календарь месяца (5 недель без дат)</span>
+            <span class="page-chip">Фокусы месяца и Топ-3</span>
+            <span class="page-chip">Блок «Не в этом месяце»</span>
+          </div>
+        </div>
+      </li>
+
+      <!-- 3. Weeks -->
+      <li class="chapter-row k-violet">
+        <div>
+          <span class="chapter-badge">Страницы 06–09</span>
+          <h3>Недели</h3>
+          <span class="chapter-pages-count">4 страницы</span>
+        </div>
+        <div>
+          <p>Четыре разных формата планирования недели: от минималистичного разворота с одним фокусом до воскресного сброса напряжения.</p>
+          <div class="chapter-pages-list">
+            <span class="page-chip">Мягкая неделя (1 фокус на день)</span>
+            <span class="page-chip">Неделя в окошках (Наглядные блоки)</span>
+            <span class="page-chip">Фокусы недели и приоритеты</span>
+            <span class="page-chip">Воскресная перезагрузка</span>
+          </div>
+        </div>
+      </li>
+
+      <!-- 4. Days -->
+      <li class="chapter-row k-rose">
+        <div>
+          <span class="chapter-badge">Страницы 10–12</span>
+          <h3>Дни</h3>
+          <span class="chapter-pages-count">3 страницы</span>
+        </div>
+        <div>
+          <p>Дневные развороты с местами для отдыха, трекером воды и картой энергии. Для дней, когда поминутное расписание пугает.</p>
+          <div class="chapter-pages-list">
+            <span class="page-chip">План на день (Надо / Стоит / Можно)</span>
+            <span class="page-chip">Мягкие часы (С буферами отдыха)</span>
+            <span class="page-chip">Карта энергии и батарейки</span>
+          </div>
+        </div>
+      </li>
+
+      <!-- 5. Helpers & Comfort Menus -->
+      <li class="chapter-row k-gold">
+        <div>
+          <span class="chapter-badge">Страницы 13–22</span>
+          <h3>Помощники и уют</h3>
+          <span class="chapter-pages-count">10 страниц</span>
+        </div>
+        <div>
+          <p>Сердце Lunelle: инструменты для саморегуляции, защиты от выгорания, мягких утренних рутин и теплой заботы о доме.</p>
+          <div class="chapter-pages-list">
+            <span class="page-chip">Меню заботы о себе (Закуски, Блюда, Радости)</span>
+            <span class="page-chip">Мягкое утреннее пробуждение</span>
+            <span class="page-chip">Уютный вечерний отход ко сну</span>
+            <span class="page-chip">Сад привычек (Без подсчета стриков)</span>
+            <span class="page-chip">Список дел, сделанный мягко</span>
+            <span class="page-chip">«Да» и «Не сейчас»</span>
+            <span class="page-chip">План питания и уюта</span>
+            <span class="page-chip">Один маленький проект</span>
+            <span class="page-chip">Памятные даты и напоминания</span>
+            <span class="page-chip">Уютные списки радостей</span>
+          </div>
+        </div>
+      </li>
+
+      <!-- 6. Notes & Free Space -->
+      <li class="chapter-row k-mint">
+        <div>
+          <span class="chapter-badge">Страницы 23–27</span>
+          <h3>Заметки и воздух</h3>
+          <span class="chapter-pages-count">5 страниц</span>
+        </div>
+        <div>
+          <p>Страницы в нежную точку и линию цвета теплого песка с ботаническими лепестками в углах для свободных записей и рисования.</p>
+          <div class="chapter-pages-list">
+            <span class="page-chip">Теплый песочный точечный лист (5 мм)</span>
+            <span class="page-chip">Мягкая линейка для мыслей</span>
+            <span class="page-chip">Спокойная клетка</span>
+            <span class="page-chip">Чистый холст для размышлений</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- HOW IT WORKS / PRINTING GUIDE -->
+<section class="how-sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Простой процесс</span>
+      <h2>От скачивания до вашего стола за 5 минут</h2>
+      <p>Никаких сложных программ. Никакого ожидания курьера. Четкие векторные PDF-файлы для любого принтера.</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="step-num">01</div>
+        <h3>Скачайте</h3>
+        <p>Сразу после оплаты вы получите ZIP-архив с двумя файлами PDF: международный формат A4 и формат US Letter.</p>
+      </div>
+
+      <div class="how-card">
+        <div class="step-num">02</div>
+        <h3>Выберите листы</h3>
+        <p>Не обязательно печатать все 27 страниц сразу. Распечатайте только неделю и меню заботы, а остальное — по мере надобности.</p>
+      </div>
+
+      <div class="how-card">
+        <div class="step-num">03</div>
+        <h3>Распечатайте дома</h3>
+        <p>Подойдет самый обычный принтер. Печатайте с одной или двух сторон. Плотная кремовая бумага 100–120 г/м² ощущается особенно приятно.</p>
+      </div>
+
+      <div class="how-card">
+        <div class="step-num">04</div>
+        <h3>Пишите карандашом</h3>
+        <p>Закрепите листы на планшете или вложите в папку. Стирайте и меняйте планы в любой момент. Они имеют на это право.</p>
+      </div>
+    </div>
+
+    <!-- Digital / iPad Flexibility Note -->
+    <div class="digital-note-box">
+      <div class="digital-note-icon">✨</div>
+      <div class="digital-note-text">
+        <h3>Предпочитаете вести планер на планшете?</h3>
+        <p>Хотя планер создан для тактильного уюта настоящей бумаги, PDF-файлы отлично открываются как шаблоны в <b>GoodNotes, Notability, Penly</b>, а также на читалках с электронными чернилами <b>reMarkable</b> и <b>Kindle Scribe</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER & PRICING -->
+<section class="offer-sec" id="buy">
+  <div class="wrap">
+    <!-- Left Details -->
+    <div class="offer-details">
+      <div class="hero-badges">
+        <span class="pill-badge launch">Специальная цена запуска · Первые 2 недели</span>
+      </div>
+      <h2>Получите полный комплект Slow Days</h2>
+      <p class="lede">Бережная печатная система, к которой можно возвращаться каждый месяц, каждый сезон, из года в год. Покупаете один раз — печатаете сколько угодно.</p>
+
+      <ul class="offer-features">
+        <li>
+          <span class="check-icon">✓</span>
+          <div>
+            <b>27 авторских печатных страниц</b>
+            <span style="color:var(--ink-soft)"> — Год, месяцы, недели, дни, помощники, сад привычек и листы для заметок</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div>
+            <b>Оба популярных формата в комплекте</b>
+            <span style="color:var(--ink-soft)"> — Международный A4 (210 × 297 мм) и US Letter (8.5 × 11 дюймов)</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div>
+            <b>Недатированный и вечный</b>
+            <span style="color:var(--ink-soft)"> — Начните в любой месяц. Печатайте неограниченное число копий для себя</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div>
+            <b>Мгновенный доступ сразу после оплаты</b>
+            <span style="color:var(--ink-soft)"> — Ссылка на скачивание откроется на экране и придет на вашу электронную почту</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div>
+            <b>Лицензия для личного использования</b>
+            <span style="color:var(--ink-soft)"> — Печатайте дома или в ближайшей типографии в любое удобное время</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Buy Box -->
+    <div class="buy-card">
+      <span class="buy-card-tag">Цена запуска · Скидка</span>
+      <div class="price-row">
+        <span class="price-current" data-price>890 ₽</span>
+        <span class="price-regular" data-regular-price>1 390 ₽</span>
+      </div>
+      <p class="price-note">Единоразовый платеж. Файлы остаются у вас навсегда.</p>
+
+      <a class="btn" data-buy href="#">
+        <span>Купить планер за <span data-price>890 ₽</span></span>
+      </a>
+
+      <!-- Optional Combo Bundle Callout -->
+      <div class="combo-banner">
+        <div>
+          <div class="combo-title">Комбо-набор со скидкой</div>
+          <div class="combo-desc">Планер + Gentle Pages за <b>1 490 ₽</b> <s style="opacity:.7">2 190 ₽</s></div>
+        </div>
+        <a class="combo-btn" data-combo href="#">Купить комбо</a>
+      </div>
+
+      <ul class="guarantee-list">
+        <li><span>🔒</span> <span>Безопасная оплата через lava.top</span></li>
+        <li><span>⚡</span> <span>Мгновенная ссылка на скачивание</span></li>
+        <li><span>📄</span> <span>Четкий векторный PDF высокого разрешения (300 DPI)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Вопросы и ответы</span>
+      <h2>Часто задаваемые вопросы</h2>
+    </div>
+
+    <details>
+      <summary>Планер привязан к конкретному году?</summary>
+      <p>Нет! Спокойный планер Lunelle полностью недатированный. Вы можете начать вести его в любой месяц любого года. Если вы сделаете перерыв на пару месяцев, ни одна страница не пропадет зря — просто продолжайте со следующего чистого листа.</p>
+    </details>
+
+    <details>
+      <summary>Какие форматы бумаги входят в набор?</summary>
+      <p>В архив включены оба основных стандарта: международный A4 (210 × 297 мм) и US Letter (8.5 × 11 дюймов). Вы сможете выбрать нужный файл под ваш домашний принтер.</p>
+    </details>
+
+    <details>
+      <summary>Обязательно ли распечатывать все 27 страниц?</summary>
+      <p>Вовсе нет! Мы советуем начать с 2–3 самых нужных листов на эту неделю — например, разворот «Мягкая неделя» и Меню заботы о себе. Печатайте только то, что хочется использовать прямо сейчас.</p>
+    </details>
+
+    <details>
+      <summary>Можно ли заполнять планер на планшете iPad или reMarkable?</summary>
+      <p>Да! Вы можете импортировать файл PDF в GoodNotes, Notability, Penly или CollaNote на iPad и Android, либо загрузить на устройства с электронными чернилами (reMarkable, Kindle Scribe) и писать стилусом.</p>
+    </details>
+
+    <details>
+      <summary>Какая бумага лучше всего подойдет для печати?</summary>
+      <p>Подойдет обычная офисная бумага (80 г/м²). Но если вы любите капиллярные ручки, маркеры или цветные карандаши, плотная бумага теплого кремового оттенка (100–120 г/м²) подарит особенное тактильное удовольствие.</p>
+    </details>
+
+    <details>
+      <summary>Это бумажный планер, который придет по почте?</summary>
+      <p>Нет, это цифровой набор файлов PDF для самостоятельной печати. Физическая посылка не отправляется — это значит, что нет стоимости доставки и вы получаете доступ к файлам уже через минуту после оплаты.</p>
+    </details>
+
+    <details>
+      <summary>Как происходит оплата и получение?</summary>
+      <p>При нажатии на кнопку откроется безопасная страница оплаты на платформе lava.top. Доступна оплата банковскими картами. Сразу после платежа откроется ссылка на скачивание, а копия придет на ваш e-mail.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FINAL CALL TO ACTION -->
+<section class="final-sec">
+  <div class="wrap">
+    <h2>Вам не нужна железная дисциплина.<br>Вам нужен планер, который на вас не кричит.</h2>
+    <p>Позвольте своим дням быть мягкими. Планируйте карандашом, оставляйте свободное место и радуйтесь каждому шагу. Начните сегодня вечером.</p>
+    <a class="btn on-dark" data-buy href="#buy">
+      <span>Купить Спокойный планер за</span>&nbsp;<span data-price>890 ₽</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div>
+      <p style="color:#dcc9de;font-weight:700;margin-bottom:4px">Lunelle · Спокойный планер</p>
+      <p style="font-size:.88rem;color:#a893ae">страничка за страничкой · уютные и бережные печатные планеры</p>
+    </div>
+    <div style="font-size:.88rem;color:#a893ae;text-align:right">
+      <p>© Lunelle. Только для личного использования. Перепродажа запрещена.</p>
+      <p style="margin-top:4px"><a href="#top" style="color:#f4d38c">Наверх ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS & CONFIGURATION -->
+<script>
+/* =========================================================
+   ССЫЛКИ И ЦЕНЫ
+   Отредактируйте эти строки под ваши ссылки на lava.top:
+   ========================================================= */
+const LAVA_URL       = "#buy";    // Ссылка на товар на lava.top
+const COMBO_URL      = "#buy";    // Ссылка на комбо-товар
+const PRICE          = "890 ₽";   // Цена запуска
+const REGULAR_PRICE  = "1 390 ₽"; // Обычная цена
+
+// Обновление ссылок и цен на странице
+document.querySelectorAll("[data-buy]").forEach(a => {
+  a.href = LAVA_URL;
+  if (LAVA_URL !== "#" && LAVA_URL !== "#buy") { a.target = "_blank"; a.rel = "noopener"; }
+});
+document.querySelectorAll("[data-combo]").forEach(a => {
+  a.href = COMBO_URL;
+  if (COMBO_URL !== "#" && COMBO_URL !== "#buy") { a.target = "_blank"; a.rel = "noopener"; }
+});
+document.querySelectorAll("[data-price]").forEach(el => { el.textContent = PRICE; });
+document.querySelectorAll("[data-regular-price]").forEach(el => { el.textContent = REGULAR_PRICE; });
+
+/* =========================================================
+   ИНТЕРАКТИВНЫЕ ВКЛАДКИ
+   ========================================================= */
+const tabBtns = document.querySelectorAll(".tab-btn");
+const tabPanes = document.querySelectorAll(".tab-pane");
+
+tabBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    tabBtns.forEach(b => b.classList.remove("active"));
+    tabPanes.forEach(p => p.classList.remove("active"));
+    
+    btn.classList.add("active");
+    const targetId = btn.getAttribute("data-tab");
+    const targetPane = document.getElementById(targetId);
+    if (targetPane) targetPane.classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
