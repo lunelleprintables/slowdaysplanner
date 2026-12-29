@@ -165,9 +165,10 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 }
 
 .nav-group{display:flex;align-items:center;gap:1.75rem}
-.nav-links{display:flex;align-items:center;gap:1.35rem;list-style:none;margin:0;padding:0}
-.nav-links a{text-decoration:none;font-size:.96rem;color:var(--ink-soft);font-weight:600;transition:color .2s}
-.nav-links a:hover{color:var(--ink)}
+section[id]{scroll-margin-top:86px}
+.nav-links{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-block;text-decoration:none;font-size:.96rem;color:var(--ink-soft);font-weight:600;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.is-active{color:var(--ink);background:rgba(76,53,80,.08)}
 
 /* Hero Section */
 .hero{
@@ -1352,5 +1353,6 @@ tabBtns.forEach(btn => {
 })();
 </script>
 
+<script>(function(){var ls=[].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));ls.forEach(function(a){a.addEventListener('click',function(){ls.forEach(function(x){x.classList.remove('is-active');});a.classList.add('is-active');});});})();</script>
 </body>
 </html>
