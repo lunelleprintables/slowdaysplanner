@@ -1,22 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  <!-- Lunelle Analytics Guard (Owner Mode + Bot Filter for GTM & Clarity) -->
+<script>
+(function(){
+  var OWNER_KEY='lunelle_owner';
+  var qs=location.search||'';
+  var toastMsg='';
+  try{
+    if(/[?&]lunelle_me=1(?:&|$)/.test(qs)){
+      localStorage.setItem(OWNER_KEY,'1');
+      toastMsg='Owner mode ON: GA4 & Clarity paused on this browser';
+    }else if(/[?&]lunelle_me=0(?:&|$)/.test(qs)){
+      localStorage.removeItem(OWNER_KEY);
+      toastMsg='Owner mode OFF: analytics resumed';
+    }
+  }catch(e){}
+  if(toastMsg){
+    try{
+      var cleanUrl=location.pathname+qs.replace(/([?&])lunelle_me=[01](&|$)/,function(_,p1,p2){return p2?(p1==='?'?'?':'&'):''}).replace(/\?$/,'')+location.hash;
+      if(history&&history.replaceState)history.replaceState(null,'',cleanUrl);
+    }catch(e){}
+    document.addEventListener('DOMContentLoaded',function(){
+      var t=document.createElement('div');
+      t.textContent=toastMsg;
+      t.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999;background:#3D2B4A;color:#FEF7EB;padding:10px 14px;border-radius:12px;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22)';
+      document.body.appendChild(t);
+      setTimeout(function(){t.remove();},3500);
+    });
+  }
+  var isOwner=false;
+  try{isOwner=localStorage.getItem(OWNER_KEY)==='1';}catch(e){}
+  var ua=navigator.userAgent||'';
+  var isLocal=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+  var isBot=!!(
+    navigator.webdriver||window.callPhantom||window._phantom||window.__nightmare||
+    (window.screen&&(screen.width===0||screen.height===0))||
+    /bot|crawl|spider|slurp|mediapartners|headlesschrome|phantomjs|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|facebookexternalhit|facebot|meta-externalagent|twitterbot|linkedinbot|whatsapp|telegrambot|discordbot|slackbot|pinterestbot|applebot|bingpreview|bytespider|gptbot|claudebot|anthropic-ai|ahrefsbot|semrushbot|mj12bot|dotbot|petalbot|yandexbot|baiduspider|duckduckbot|sogou|exabot|ia_archiver|curl|wget|python-requests|httpclient|axios|node-fetch|go-http-client/i.test(ua)
+  );
+  if(isOwner||isLocal||isBot){
+    window.__lunelleAnalyticsPaused=isOwner?'owner':(isLocal?'local':'bot');
+    return;
+  }
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KVB79JB6');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">
+  })(window,document,'script','dataLayer','GTM-KVB79JB6');
   (function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "zv1wd8qtvf");
-  </script>
-  <!-- End Microsoft Clarity -->
+  })(window,document,"clarity","script","zv1wd8qtvf");
+})();
+</script>
+<!-- End Lunelle Analytics Guard -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slow Days Planner | Undated Printable Planner for Soft Weeks by Lunelle</title>
@@ -514,11 +552,6 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVB79JB6"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <!-- STICKY TOP HEADER -->
 <header class="top">
   <div class="wrap">
@@ -568,7 +601,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div style="margin-top:1.5rem">
         <p class="fine">
           <span>🌿</span>
-          <span>Instant PDF download · iPad (GoodNotes) &amp; Print · US Letter &amp; A4.</span>
+          <span>Instant PDF download · iPad (GoodNotes) &amp; Print · US Letter &amp; A4 · Safe checkout via Lava.top (PayPal Buyer Protection &amp; cards) · 14-day gentle refund.</span>
         </p>
       </div>
     </div>
